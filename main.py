@@ -7,7 +7,9 @@ from PySide6.QtWidgets import (
     QMessageBox, QPlainTextEdit, QPushButton, QSizePolicy, QSplitter, QVBoxLayout, QWidget,
 )
 
-from zpl import gerar_imagem
+import epl
+import zpl
+from conversao import JanelaConversao
 
 # Aparência do programa (QSS funciona de forma parecida com CSS)
 ESTILO = """
@@ -48,6 +50,8 @@ class Janela(QMainWindow):
 
     def criar_menu(self):
         arquivo = self.menuBar().addMenu("Arquivo")
+        arquivo.addAction("Conversão", self.abrir_conversao)
+        arquivo.addSeparator()
         arquivo.addAction("Sair", self.close).setShortcut("Ctrl+Q")
 
         ajuda = self.menuBar().addMenu("Ajuda")
@@ -83,7 +87,7 @@ class Janela(QMainWindow):
 
         botoes = QHBoxLayout()
         importar = QPushButton("Importar etiqueta")
-        importar.clicked.connect(self.em_breve)
+        importar.clicked.connect(self.abrir_conversao)
         gerar = QPushButton("Gerar etiqueta")
         gerar.setObjectName("principal")
         gerar.clicked.connect(self.gerar_etiqueta)
@@ -114,17 +118,14 @@ class Janela(QMainWindow):
         layout.addWidget(divisor)
         self.setCentralWidget(central)
 
-    def em_breve(self):
-        self.statusBar().showMessage("Disponível nas próximas fases", 3000)
+    def abrir_conversao(self):
+        JanelaConversao(self).exec()
 
     def gerar_etiqueta(self):
-        if self.linguagem.currentText() == "EPL":
-            self.statusBar().showMessage("EPL chega na Fase 5", 3000)
-            return
-
-        imagem = gerar_imagem(self.editor.toPlainText())
+        interpretador = epl if self.linguagem.currentText() == "EPL" else zpl
+        imagem = interpretador.gerar_imagem(self.editor.toPlainText())
         if imagem is None:
-            self.previa.setText("Nada para desenhar. Confira se há ^FD ou ^GB.")
+            self.previa.setText("Nada para desenhar. Confira o script e a linguagem.")
             return
 
         figura = QPixmap.fromImage(imagem)

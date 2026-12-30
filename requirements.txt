@@ -1,1 +1,4 @@
 pyside6
+python-barcode
+segno
+zxing-cpp
