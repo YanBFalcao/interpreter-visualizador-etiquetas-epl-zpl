@@ -42,8 +42,8 @@ Aplicação desktop em **Python** e **PySide6** para interpretar, visualizar, co
 
 ## 🖼️ Imagens e Vídeos
 
-- **Demonstração em vídeo:** execução ponta a ponta do Interpreter.  
-  [Assistir INTERPRETER.mp4](./assets/INTERPRETER.mp4)
+- **Demonstração em GIF:** execução ponta a ponta do Interpreter (editor, prévia e conversão).  
+  ![Demonstração Interpreter](./assets/INTERPRETER.gif)
 
 - **Tela principal (tema claro):** editor de script, prévia da etiqueta e painel de características.  
   ![Tela principal](./assets/INTERPRETER.jpg)
