@@ -41,12 +41,4 @@ Aplicação desktop em **Python** e **PySide6** para interpretar, visualizar, co
 - **ZPL / EPL** — linguagens de impressão térmica interpretadas pela aplicação
 
 ## 🖼️ Imagens e Vídeos
-
-- **Tela principal do Interpreter:** editor de script à esquerda, prévia da etiqueta e painel de características à direita.  
-  ![Tela principal](./assets/TELA%20PRINCIPAL.jpg)
-
-- **Conversão de imagem em script:** importação de PNG/JPG com reconhecimento de códigos e geração de ZPL/EPL.  
-  ![Conversão de imagem](./assets/CONVERSAO%20SCRIPT.png)
-
-- **Exportação de etiqueta:** salvamento em PNG, JPG, PDF ou script TXT na Área de Trabalho.  
-  ![Exportação](./assets/EXPORTACAO.png)
+- À criar.
